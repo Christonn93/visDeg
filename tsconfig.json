@@ -1,0 +1,3 @@
+{
+  "extends": "@visDeg/config/tsconfig.base.json"
+}
