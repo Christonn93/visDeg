@@ -1,16 +1,17 @@
-import { protectedProcedure, publicProcedure, router } from "../index";
-import { todoRouter } from "./todo";
+import { publicProcedure, router } from "../index";
+import { contactRouter } from "./contact";
+import { adminContentRouter, contentRouter } from "./content";
+import { adminEventRouter, eventRouter } from "./event";
+import { adminSeedRouter, testimonialRouter } from "./testimonial";
 
 export const appRouter = router({
-  healthCheck: publicProcedure.query(() => {
-    return "OK";
-  }),
-  privateData: protectedProcedure.query(({ ctx }) => {
-    return {
-      message: "This is private",
-      user: ctx.session.user,
-    };
-  }),
-  todo: todoRouter,
+	healthCheck: publicProcedure.query(() => "OK"),
+	contact: contactRouter,
+	testimonial: testimonialRouter,
+	adminSeed: adminSeedRouter,
+	content: contentRouter,
+	adminContent: adminContentRouter,
+	event: eventRouter,
+	adminEvent: adminEventRouter,
 });
 export type AppRouter = typeof appRouter;

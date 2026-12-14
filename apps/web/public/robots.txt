@@ -1,3 +1,10 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+
+# Interne og innloggede flater skal ikke indekseres.
+Disallow: /admin
+Disallow: /login
+Disallow: /betaling
+
+Sitemap: https://visdeg.no/sitemap

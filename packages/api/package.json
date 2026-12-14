@@ -6,6 +6,9 @@
     "./*": "./src/*.ts"
   },
   "scripts": {
+    "check:calendar": "bun run scripts/check-calendar.ts",
+    "check:contact": "bun run scripts/check-contact.ts",
+    "check:content": "bun run scripts/check-content.ts",
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
@@ -13,6 +16,7 @@
     "@trpc/server": "catalog:",
     "@visDeg/auth": "workspace:*",
     "@visDeg/db": "workspace:*",
+    "@visDeg/resend": "workspace:*",
     "drizzle-orm": "catalog:",
     "zod": "catalog:"
   },

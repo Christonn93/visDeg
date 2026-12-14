@@ -4,6 +4,8 @@
   "main": "src/index.ts",
   "scripts": {
     "build": "tsdown",
+    "check:origins": "bun run scripts/check-origins.ts",
+    "check:security": "bun run scripts/check-security.ts",
     "check-types": "tsc --noEmit",
     "compile": "bun build --compile --no-compile-autoload-dotenv --minify --sourcemap --bytecode ./src/index.ts --outfile server",
     "env:generate": "varlock codegen"
@@ -14,6 +16,7 @@
     "@visDeg/api": "workspace:*",
     "@visDeg/auth": "workspace:*",
     "@visDeg/db": "workspace:*",
+    "@visDeg/resend": "workspace:*",
     "better-auth": "catalog:",
     "hono": "^4.13.18",
     "varlock": "catalog:",

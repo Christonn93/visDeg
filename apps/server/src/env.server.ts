@@ -1,5 +1,8 @@
-/// <reference types="@cloudflare/workers-types" />
-/// <reference path="../cloudflare-env.d.ts" />
-// For Cloudflare Workers, env is accessed via cloudflare:workers module
-// Types are defined in env.d.ts based on your alchemy.run.ts bindings
-export { env as ENV } from "cloudflare:workers";
+import { env } from "cloudflare:workers";
+import type { ServerEnv } from "@visDeg/infra/alchemy.run";
+
+/**
+ * Typet tilgang til Worker-miljøet. Castet er nødvendig fordi Cloudflare bare
+ * gir oss `Env` som en løs record; typene kommer fra Alchemy-stacken.
+ */
+export const ENV = env as unknown as ServerEnv;
