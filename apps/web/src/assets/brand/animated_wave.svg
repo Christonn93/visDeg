@@ -1,0 +1,74 @@
+<svg
+	aria-label="Animated two-wave logo"
+	height="363"
+	role="img"
+	viewBox="0 0 1086 363"
+	width="1086"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<defs>
+		<mask
+			height="363"
+			id="maskBlue"
+			maskUnits="userSpaceOnUse"
+			width="1086"
+			x="0"
+			y="0"
+		>
+			<path
+				class="reveal drawBlue"
+				d="M20.0,254.0 L62.0,230.0 L106.0,213.0 L144.0,204.0 L206.0,197.0 L240.0,197.0 L291.0,204.0 L461.0,245.0 L527.0,255.0 L609.0,252.0 L678.0,239.0 L751.0,208.0 L825.0,157.0 L884.0,102.0 L968.0,6.0"
+				fill="none"
+				pathLength="1"
+				stroke="#fff"
+				stroke-linecap="round"
+				stroke-width="66"
+			/>
+		</mask>
+		<mask
+			height="363"
+			id="maskPurple"
+			maskUnits="userSpaceOnUse"
+			width="1086"
+			x="0"
+			y="0"
+		>
+			<path
+				class="reveal drawPurple"
+				d="M306.0,283.0 L422.0,310.0 L531.0,320.0 L599.0,320.0 L651.0,315.0 L746.0,296.0 L809.0,271.0 L870.0,228.0 L929.0,162.0 L969.0,95.0"
+				fill="none"
+				pathLength="1"
+				stroke="#fff"
+				stroke-linecap="round"
+				stroke-width="52"
+			/>
+		</mask>
+	</defs>
+	<path
+		d="M968,6 L887,87 L857,113 L823,139 L781,166 L737,190 L693,210 L659,222 L622,230 L613,230 L603,232 L551,232 L550,231 L530,230 L472,220 L376,196 L324,185 L271,178 L226,177 L225,178 L196,179 L170,183 L135,192 L112,200 L89,210 L55,228 L25,248 L19,254 L22,254 L39,245 L63,235 L103,223 L148,216 L189,215 L190,216 L220,217 L264,224 L309,234 L384,255 L438,268 L482,276 L517,280 L556,281 L557,280 L587,279 L634,271 L663,263 L668,263 L703,255 L728,246 L756,232 L781,216 L817,187 L845,160 L882,119 L943,42 L963,15 Z"
+		fill="#0AABBC"
+		mask="url(#maskBlue)"
+	/>
+	<path
+		d="M970,95 L968,95 L945,128 L924,153 L887,190 L853,218 L827,236 L788,258 L743,277 L702,290 L652,301 L600,308 L570,309 L569,310 L488,310 L487,309 L468,309 L456,307 L445,307 L397,301 L356,294 L306,283 L311,286 L333,292 L349,298 L406,313 L452,322 L521,330 L611,331 L612,330 L642,329 L707,321 L769,309 L806,296 L836,280 L862,261 L885,239 L912,206 L936,168 L957,126 Z"
+		fill="#9064A1"
+		mask="url(#maskPurple)"
+	/>
+	<style>
+	.reveal {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+	}
+	.drawBlue {
+		animation: draw 2s cubic-bezier(0.45, 0, 0.35, 1) 0.4s forwards;
+	}
+	.drawPurple {
+		animation: draw 1.7s cubic-bezier(0.45, 0, 0.35, 1) 2.6s forwards;
+	}
+	@keyframes draw {
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+	</style>
+</svg>

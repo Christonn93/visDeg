@@ -33,15 +33,29 @@ const steps = [
 	},
 ];
 
-export function MethodStepsSection() {
+export function MethodStepsSection({ id }: { id?: string }) {
 	return (
 		<section
 			aria-labelledby="metode-steg"
-			className="mx-auto max-w-6xl px-5 py-24"
+			className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24"
+			id={id}
 		>
-			<h2 className="sr-only" id="metode-steg">
-				Metodens fire steg
-			</h2>
+			<div className="mx-auto mb-14 max-w-2xl text-center">
+				<p className="font-medium text-primary text-sm uppercase tracking-[0.2em]">
+					VisDEG-metoden
+				</p>
+				<h2
+					className="mt-4 font-bold text-3xl text-heading md:text-4xl"
+					id="metode-steg"
+				>
+					Slik jobber vi – i{" "}
+					<span className="text-gradient-brand">riktig rekkefølge</span>
+				</h2>
+				<p className="mt-4 text-muted-foreground">
+					Markedsføring blir enklere når du gjør ting i riktig rekkefølge.
+					SIKKER, KLAR, GJØR og VOKS er de fire stegene vi jobber etter.
+				</p>
+			</div>
 			<div className="relative grid gap-8 md:grid-cols-4">
 				<div className="absolute top-10 right-0 left-0 hidden h-px bg-gradient-brand opacity-50 md:block" />
 				{steps.map((s) => (

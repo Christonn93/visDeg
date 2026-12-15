@@ -4,10 +4,19 @@ import { buttonClass } from "@visDeg/ui/components/button";
 import { Card, CardContent } from "@visDeg/ui/components/card";
 import { Check } from "lucide-react";
 import type { Offering } from "@/data/offerings";
+import { CardDecoration } from "./card-decoration";
+import type { CardDecorationKind } from "./card-decoration.types";
 
-export function OfferingCard({ offering }: { offering: Offering }) {
+export function OfferingCard({
+	offering,
+	decoration,
+}: {
+	offering: Offering;
+	decoration?: CardDecorationKind;
+}) {
 	return (
-		<Card className="h-full border-border bg-card">
+		<Card className="relative isolate h-full overflow-hidden border-border bg-card">
+			{decoration ? <CardDecoration kind={decoration} /> : null}
 			<CardContent className="flex h-full flex-col p-7">
 				<div className="flex items-center justify-between gap-3">
 					<Badge variant="outline">{offering.category}</Badge>

@@ -1,4 +1,5 @@
 import { OFFERINGS, PRICING_DISCLAIMER, PRICING_YEAR } from "@/data/offerings";
+import { decorationFor } from "../card/card-decoration";
 import { OfferingCard } from "../card/offering-card";
 import { SectionTitle } from "../section-title";
 
@@ -15,8 +16,12 @@ export function OfferingsPricingSection() {
 			/>
 
 			<div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-				{OFFERINGS.map((offering) => (
-					<OfferingCard key={offering.id} offering={offering} />
+				{OFFERINGS.map((offering, index) => (
+					<OfferingCard
+						decoration={decorationFor(index)}
+						key={offering.id}
+						offering={offering}
+					/>
 				))}
 			</div>
 

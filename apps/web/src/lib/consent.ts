@@ -9,7 +9,7 @@
 export const CONSENT_STORAGE_KEY = "visdeg-consent";
 
 /** Øk denne når kategoriene eller leverandørene endres vesentlig. */
-export const CONSENT_VERSION = 1;
+export const CONSENT_VERSION = 2;
 
 export const CONSENT_CATEGORIES = ["analytics", "marketing", "embeds"] as const;
 

@@ -12,7 +12,7 @@ export function PageHero({
 }) {
 	return (
 		<section className="relative overflow-hidden bg-mesh">
-			<Wave className="absolute inset-x-0 bottom-0 h-16 w-full opacity-30" />
+			<Wave className="absolute inset-x-0 bottom-0 w-full opacity-80" />
 			<div className="relative z-10 mx-auto max-w-4xl px-5 py-24 text-center md:py-32">
 				{eyebrow ? (
 					<p className="mb-4 font-medium text-primary text-sm uppercase tracking-[0.2em]">

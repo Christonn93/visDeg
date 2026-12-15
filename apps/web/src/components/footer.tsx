@@ -27,7 +27,10 @@ export function Footer() {
 				<div className="space-y-3 md:col-span-2">
 					<Logo variant="dark" />
 					<p className="max-w-xs text-muted-foreground text-sm">
-						Vær deg – vis deg. Din markedsføringsmakker i Sandefjord.
+						Din markedsføringsmakker
+					</p>
+					<p className="max-w-xs text-muted-foreground text-sm">
+						Vær deg – vis deg.
 					</p>
 					<ul className="mt-4 space-y-2 text-sm">
 						<li>
@@ -81,6 +84,12 @@ export function Footer() {
 					</Link>
 					<Link
 						className="text-muted-foreground hover:text-primary"
+						to="/lokalene"
+					>
+						Lokaler
+					</Link>
+					<Link
+						className="text-muted-foreground hover:text-primary"
 						to="/kontakt"
 					>
 						Kontakt
@@ -125,7 +134,7 @@ export function Footer() {
 			<div className="border-border border-t">
 				<div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-5 py-6 text-muted-foreground text-xs md:flex-row md:justify-between">
 					<p>
-						© {year} {BUSINESS.name} · {BUSINESS.legalName}
+						© {year} {BUSINESS.name}
 					</p>
 					<div className="flex flex-wrap items-center justify-center gap-4">
 						<Link

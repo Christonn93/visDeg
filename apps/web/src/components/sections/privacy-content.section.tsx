@@ -65,9 +65,10 @@ export function PrivacyContentSection() {
 						Informasjonskapsler og statistikk
 					</h2>
 					<p className="mt-2">
-						Vi bruker ingen annonseringspiksler. Statistikk måler bare besøk
-						uten å lagre noe på enheten din, og innlogging for redaktører bruker
-						en nødvendig øktkapsel. Se hvilke kapsler som brukes, og endre
+						Vi bruker ingen annonseringspiksler. Google Analytics brukes til
+						besøksstatistikk, men lastes bare hvis du samtykker – ellers lagres
+						ingenting på enheten din. Innlogging for redaktører bruker en
+						nødvendig øktkapsel. Se hvilke kapsler som brukes, og endre
 						samtykket ditt, på{" "}
 						<Link
 							className="font-medium text-foreground underline"
@@ -92,7 +93,7 @@ export function PrivacyContentSection() {
 				<div>
 					<h2 className="font-bold text-heading text-xl">Kontakt</h2>
 					<p className="mt-2">
-						Spørsmål om personvern kan rettes til Best You Communication AS på{" "}
+						Spørsmål om personvern kan rettes til{" "}
 						<span className="font-medium text-foreground">post@visdeg.no</span>.
 					</p>
 				</div>

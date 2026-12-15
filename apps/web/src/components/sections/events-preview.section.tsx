@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { buttonClass } from "@visDeg/ui/components/button";
 import { ArrowRight, CalendarX } from "lucide-react";
 import { useTRPC } from "@/utils/trpc";
+import { decorationFor } from "../card/card-decoration";
 import { EventCard } from "../card/event.card";
 import { SectionTitle } from "../section-title";
 
@@ -28,8 +29,12 @@ export function EventsPreviewSection() {
 
 			{upcoming.length > 0 ? (
 				<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-					{upcoming.map((item) => (
-						<EventCard event={item} key={item.id} />
+					{upcoming.map((item, index) => (
+						<EventCard
+							decoration={decorationFor(index)}
+							event={item}
+							key={item.id}
+						/>
 					))}
 				</div>
 			) : (

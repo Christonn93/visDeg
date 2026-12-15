@@ -5,10 +5,19 @@ import { Badge } from "@visDeg/ui/components/badge";
 import { ArrowRight, Clock } from "lucide-react";
 
 import { formatLongDate } from "@/utils/event-date";
+import { CardDecoration } from "./card-decoration";
+import type { CardDecorationKind } from "./card-decoration.types";
 
-export function PostCard({ post }: { post: PublicPostSummary }) {
+export function PostCard({
+	post,
+	decoration,
+}: {
+	post: PublicPostSummary;
+	decoration?: CardDecorationKind;
+}) {
 	return (
-		<article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow-plum">
+		<article className="group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow-plum">
+			{decoration ? <CardDecoration kind={decoration} /> : null}
 			{post.coverImageUrl ? (
 				<Link
 					className="block aspect-[16/10] overflow-hidden bg-muted"

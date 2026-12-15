@@ -30,6 +30,17 @@ export function ConsentBanner({
 		return null;
 	}
 
+	// Valget lagres alltid. `onDecided` er valgfri for kallere som vil reagere.
+	const handleAccept = () => {
+		const next = acceptAll();
+		onDecided?.(next);
+	};
+
+	const handleDeny = () => {
+		const next = denyAll();
+		onDecided?.(next);
+	};
+
 	return (
 		<div
 			aria-describedby="consent-description"
@@ -61,18 +72,10 @@ export function ConsentBanner({
 					</p>
 				</div>
 				<div className="flex shrink-0 flex-wrap gap-2">
-					<Button
-						onClick={() => onDecided?.(acceptAll())}
-						size="lg"
-						variant="turquoise"
-					>
+					<Button onClick={handleAccept} size="lg" variant="turquoise">
 						Godta
 					</Button>
-					<Button
-						onClick={() => onDecided?.(denyAll())}
-						size="lg"
-						variant="ghostline"
-					>
+					<Button onClick={handleDeny} size="lg" variant="ghostline">
 						Avvis
 					</Button>
 					<Link

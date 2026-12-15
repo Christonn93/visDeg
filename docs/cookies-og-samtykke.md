@@ -2,7 +2,7 @@
 
 ## Hva som faktisk lagres i dag
 
-Kartlagt i koden 11. desember 2026. Ingenting utenom dette settes.
+Kartlagt i koden 14. desember 2026. Ingenting utenom dette settes.
 
 | Navn | Type | Leverandør | Formål | Varighet | Kategori |
 |---|---|---|---|---|---|
@@ -10,10 +10,15 @@ Kartlagt i koden 11. desember 2026. Ingenting utenom dette settes.
 | `__Secure-better-auth.session_token` | Cookie | VisDEG | Innloggingsøkt for redaktører | 7 døgn | Nødvendig |
 | `Betaling (polar.sh)` | Cookie | Polar | Gjennomfører kjøp og kundeportal. Sett på polar.sh, ikke på visdeg.no | Styres av Polar | Nødvendig |
 | `visdeg-consent` | localStorage | VisDEG | Dine samtykkevalg | Til sletting | Nødvendig |
+| `_ga` | Cookie | Google Analytics | Skiller unike besøkende | 2 år | Statistikk |
+| `_ga_<id>` | Cookie | Google Analytics | Holder orden på økten | 2 år | Statistikk |
 
-**Ikke i bruk:** Google Analytics, Meta-piksel, TikTok/LinkedIn-piksler, YouTube-,
-Vimeo-, Google Maps- eller sosiale medier-innbygginger, `sessionStorage`,
-tema-lagring, A/B-verktøy, chat-widgets.
+GA-radene settes først **etter** at du har samtykket til statistikk, og
+registreres i `data/cookies.ts` bare når `VITE_GA_MEASUREMENT_ID` er satt.
+
+**Ikke i bruk:** Meta-piksel, TikTok/LinkedIn-piksler, YouTube-, Vimeo-,
+Google Maps- eller sosiale medier-innbygginger, `sessionStorage`, tema-lagring,
+A/B-verktøy, chat-widgets.
 
 `__Secure-`-prefikset settes automatisk av Better Auth når `baseURL` er https.
 På http (lokal utvikling) heter kapselen `better-auth.session_token`.
@@ -33,15 +38,16 @@ er strengt nødvendig for å levere tjenesten brukeren selv har bedt om.
 | `visdeg-consent` | Nei | Lagrer selve samtykket – kan ikke fungere uten |
 | Polar-betaling | Nei | Strengt nødvendig for å gjennomføre kjøpet brukeren har bedt om |
 | Cookieless statistikk | Nei | Lagrer ingenting på enheten |
+| Google Analytics | **Ja** | Setter `_ga`-kapsler og krever aktivt samtykke |
 | Markedsføringspiksler | **Ja** | Ikke nødvendig for tjenesten |
 | YouTube/Maps/Instagram-innbygginger | **Ja** | Tredjeparten setter egne kapsler |
 
-Konsekvens: **med dagens oppsett trengs ikke banner.** Å vise et banner uten
-noe å samtykke til er dårlig praksis, og det gjør det uklart hva et nei betyr.
+Konsekvens: **Google Analytics krever banner.** Banneret vises derfor automatisk
+når `VITE_GA_MEASUREMENT_ID` er satt, og forsvinner igjen hvis variabelen tømmes.
 
-Banneret finnes likevel ferdig (`components/consent/consent-banner.tsx`), men
-vises bare når `TRACKING_REQUIRES_CONSENT` i `lib/tracking.ts` er `true`, altså
-når det faktisk er lagt inn noe samtykkepliktig.
+Banneret (`components/consent/consent-banner.tsx`) vises når
+`TRACKING_REQUIRES_CONSENT` i `lib/tracking.ts` er `true`. Det flagget styres av
+om GA-måle-ID-en er satt, så det er ingen egen bryter å glemme.
 
 ## Statistikk
 
@@ -64,6 +70,28 @@ VITE_ANALYTICS_DOMAIN=visdeg.no
 **Forbehold:** cookieless analyse er unntatt fordi det ikke lagrer noe på
 enheten. Bruker dere en leverandør som setter cookies eller bruker
 fingeravtrykk, må den flyttes bak samtykke.
+
+## Google Analytics 4
+
+Fremgangsmåten for å skaffe måle-ID-en står i
+`docs/google-analytics-oppsett.md` – den kan sendes direkte til kunden.
+
+```bash
+VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+```
+
+Settes i `apps/web/.env` (eller `packages/infra/.env` for web-workeren) og
+deployes. Koden ligger i `components/analytics.tsx`:
+
+- Lastes **først** når `choices.analytics` er `true` i samtykket.
+- Sender `consent default` med alt avslått, deretter `consent update` til
+  `granted` når brukeren har sagt ja.
+- Ved tilbaketrekking sendes `consent update` til `denied`, og GA-kapslene
+  slettes via `cookieStore` der nettleseren støtter det. Ellers slutter GA å
+  lagre, og kapslene løper ut av seg selv innen to år.
+- `anonymize_ip` er slått på.
+
+Tom variabel = ingen sporing, ingen banner, ingen forespørsel til Google.
 
 ## Samtykkeløsningen
 
@@ -121,9 +149,12 @@ Bruk helst `youtube-nocookie.com`.
 
 ## Google Consent Mode v2
 
-Ikke tatt i bruk, og skal ikke tas i bruk før Google Analytics 4 eller Google
-Ads faktisk brukes. Consent Mode er et signal til Googles verktøy – det er ikke
-en samtykkeløsning i seg selv og erstatter ikke banneret.
+Brukes nå, fordi GA4 er tatt i bruk. Det er implementert som en del av
+GA-lasteren: standardvalget er «denied» for `ad_storage`, `ad_user_data`,
+`ad_personalization` og `analytics_storage`, og oppdateres bare når brukeren har
+samtykket. Consent Mode er et signal til Googles verktøy – det er ikke en
+samtykkeløsning i seg selv, og banneret er fortsatt det som innhenter
+samtykket.
 
 ## Kjente forhold
 

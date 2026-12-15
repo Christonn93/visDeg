@@ -6,6 +6,7 @@ import type {
 import { CalendarX } from "lucide-react";
 import { BREADCRUMBS } from "@/lib/breadcrumbs";
 import { Breadcrumbs } from "../breadcrumbs";
+import { decorationFor } from "../card/card-decoration";
 import { PostCard } from "../card/post.card";
 import { SocialCard } from "../card/social.card";
 import { PageHero } from "../page-hero";
@@ -60,8 +61,12 @@ export function AktueltPage({
 					<>
 						<h2 className="sr-only">Alle innlegg</h2>
 						<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-							{posts.map((post) => (
-								<PostCard key={post.id} post={post} />
+							{posts.map((post, index) => (
+								<PostCard
+									decoration={decorationFor(index)}
+									key={post.id}
+									post={post}
+								/>
 							))}
 						</div>
 

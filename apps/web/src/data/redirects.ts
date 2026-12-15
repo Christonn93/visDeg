@@ -38,15 +38,17 @@ export const REDIRECTS: readonly RedirectRule[] = [
 	{ from: "/workshops/", to: "/tjenester" },
 	{ from: "/kurs/", to: "/tjenester" },
 
-	// Metoden
-	{ from: "/visdeg-metoden/", to: "/metoden" },
+	// Metoden er en del av Om oss
+	{ from: "/visdeg-metoden/", to: "/om-oss", hash: "metoden" },
+	{ from: "/metoden", to: "/om-oss", hash: "metoden" },
+	{ from: "/metoden/", to: "/om-oss", hash: "metoden" },
 
 	// Om oss
 	{ from: "/about-2/", to: "/om-oss" },
 	{ from: "/ny-om-oss-2026/", to: "/om-oss" },
 
 	// Lokaler og aktiviteter
-	{ from: "/lokalene/", to: "/", hash: "lokaler" },
+	{ from: "/lokalene/", to: "/lokalene" },
 	{ from: "/aktiviteter/", to: "/events" },
 
 	// Kontakt

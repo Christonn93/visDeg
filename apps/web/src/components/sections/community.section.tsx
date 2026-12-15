@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { buttonClass } from "@visDeg/ui/components/button";
 import { ArrowRight, Building2, Coffee, UsersRound } from "lucide-react";
 import founders from "@/assets/founders.jpg";
-import { Leaf } from "../brand/leaf";
+import { Sprig } from "../brand/sprig";
 
 const spaces = [
 	{
@@ -54,17 +54,16 @@ export function CommunitySection() {
 						</Link>
 						<Link
 							className={buttonClass({ size: "lg", variant: "ghostline" })}
-							hash="priser"
-							to="/tjenester"
+							to="/lokalene"
 						>
-							Se priser for lokaler
+							Se lokalene
 						</Link>
 					</div>
 				</div>
 
 				<div className="relative">
 					<div className="absolute -inset-4 rounded-3xl bg-gradient-brand opacity-20 blur-2xl" />
-					<Leaf className="absolute -top-6 -left-5 z-10 h-12 w-12 -rotate-12 text-secondary" />
+					<Sprig className="absolute -top-10 -left-3 z-10 h-32 w-auto -rotate-12" />
 					<img
 						alt="Anja og Marit, grunnleggerne av VisDEG"
 						className="relative w-full rounded-3xl border border-border object-cover shadow-glow-plum"

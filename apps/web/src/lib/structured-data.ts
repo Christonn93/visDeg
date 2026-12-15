@@ -8,14 +8,13 @@ import { SITE_NAME, SITE_URL } from "./seo";
  */
 export const BUSINESS = {
 	name: SITE_NAME,
-	legalName: "Best You Communication AS",
 	streetAddress: "Hinderveien 5B",
 	postalCode: "3223",
 	city: "Sandefjord",
 	country: "NO",
 	email: "post@visdeg.no",
 	phone: "+4797124591",
-	phoneDisplay: "971 24 59 1",
+	phoneDisplay: "971 24 591",
 	url: SITE_URL,
 } as const;
 
@@ -60,7 +59,6 @@ export function organizationGraph(): unknown {
 				"@type": "Organization",
 				"@id": organizationId,
 				name: BUSINESS.name,
-				legalName: BUSINESS.legalName,
 				url: SITE_URL,
 				email: BUSINESS.email,
 				telephone: BUSINESS.phone,

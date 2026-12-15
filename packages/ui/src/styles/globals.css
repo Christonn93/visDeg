@@ -35,6 +35,13 @@
 		var(--brand-lilac-light) 24%,
 		var(--brand-offwhite)
 	);
+	/* Bakgrunn for annenhver seksjon på mobil. Sterk nok til å leses som et
+	   eget bånd, lys nok til å holde seg innenfor «lyst og luftig». */
+	--section-tint: color-mix(
+		in srgb,
+		var(--brand-lilac-light) 48%,
+		var(--brand-offwhite)
+	);
 	--muted-foreground: #5b5563;
 	--accent: var(--brand-turquoise-light);
 	--accent-foreground: var(--brand-coal);
@@ -214,15 +221,6 @@
 	}
 }
 
-@keyframes brand-wave-drift {
-	from {
-		transform: translateX(-1.5%);
-	}
-	to {
-		transform: translateX(1.5%);
-	}
-}
-
 @keyframes brand-leaf-sway {
 	from {
 		transform: rotate(-3deg);
@@ -232,19 +230,64 @@
 	}
 }
 
+@keyframes wave-paint {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
 @media (prefers-reduced-motion: no-preference) {
+	/* Penselstrek: strøket males fra venstre mot høyre, så står det stille. */
+	.animate-wave-paint {
+		animation: wave-paint 1.6s cubic-bezier(0.33, 0, 0.2, 1) both;
+	}
+	/* Det lilla males etter at det turkise er ferdig. */
+	.animate-wave-paint-late {
+		animation-delay: 0.85s;
+	}
+
 	.animate-rise {
 		animation: brand-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 	}
 	.animate-rise-delay {
 		animation: brand-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
 	}
-	.animate-wave {
-		animation: brand-wave-drift 14s ease-in-out infinite alternate;
-	}
 	.animate-leaf {
 		transform-origin: 50% 90%;
 		animation: brand-leaf-sway 6s ease-in-out infinite alternate;
+	}
+}
+
+/*
+ * Tydelige seksjonsskiller på smale skjermer.
+ *
+ * På mobil står alt i én kolonne, og uten hjelp flyter seksjonene sammen. Da
+ * får annenhver seksjon et lilla bånd, hver seksjon en hårfin topplinje, og
+ * hver ny seksjon en kort strek i merkevarefargene som anker.
+ *
+ * Mørke seksjoner (`surface-dark`) holdes utenfor, så de beholder sin egen
+ * kontrast i stedet for å bli blandet med båndet.
+ */
+@media (max-width: 767px) {
+	main > section + section {
+		border-top: 1px solid var(--border);
+	}
+
+	main > section:nth-of-type(even):not(.surface-dark) {
+		background-color: var(--section-tint);
+	}
+
+	main > section + section::before {
+		display: block;
+		width: 2.75rem;
+		height: 0.3rem;
+		margin: 0 auto 1.75rem;
+		content: "";
+		background-image: var(--gradient-brand);
+		border-radius: 999px;
 	}
 }
 

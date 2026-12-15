@@ -9,12 +9,24 @@ import { MapPin, Navigation } from "lucide-react";
 import { Overlay, Map as PigeonMap } from "pigeon-maps";
 import { BUSINESS } from "@/lib/structured-data";
 
-const COORDS: [number, number] = [59.1315, 10.2235];
+// Hinderveien 5B, 3223 Sandefjord – desimalgrader fra Google Maps.
+const COORDS: [number, number] = [59.134_512_9, 10.176_360_4];
 
 const fullAddress = `${BUSINESS.streetAddress}, ${BUSINESS.postalCode} ${BUSINESS.city}`;
 const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
 	fullAddress
 )}`;
+
+/**
+ * Pinnen er 36 × 36 px og spissen sitter nederst midt på. Vi forskyver den
+ * selv med halve bredden og hele høyden, slik at spissen treffer koordinatet.
+ *
+ * `Overlay` får ingen `offset`: den boksen er ikke 36 px høy (wrapperen legger
+ * til linjehøyde), så å regne med offset der ville gitt noen få piksler feil
+ * som vokser når man zoomer. En egen, fast boks er forutsigbar.
+ */
+const PIN_WIDTH = 36;
+const PIN_HEIGHT = 36;
 
 export function ContactMapSection() {
 	return (
@@ -30,48 +42,61 @@ export function ContactMapSection() {
 				<PigeonMap
 					attribution={false}
 					defaultCenter={COORDS}
-					defaultZoom={15}
-					metaWheelZoom={false}
+					defaultZoom={16}
+					metaWheelZoom
+					metaWheelZoomWarning="Bruk Ctrl + rull for å zoome i kartet"
 				>
-					<Overlay anchor={COORDS} offset={[0, -28]}>
-						<Popover>
-							<PopoverTrigger>
-								<button
-									aria-label="Vis adresse"
-									className="group flex flex-col items-center focus:outline-none"
-									type="button"
-								>
-									<div className="relative">
-										<MapPin className="h-9 w-9 fill-primary text-primary-foreground drop-shadow-md transition-transform group-hover:-translate-y-0.5 group-hover:scale-110" />
-										<span className="absolute inset-0 -z-10 animate-ping rounded-full bg-primary/30" />
+					<Overlay anchor={COORDS}>
+						<div
+							className="absolute"
+							style={{ left: -PIN_WIDTH / 2, top: -PIN_HEIGHT }}
+						>
+							<Popover>
+								{/*
+								`PopoverTrigger` rendrer selv en <button>. Vi lar den rendre
+								vår knapp med `render`, så det ikke blir en knapp inni en
+								knapp – det er ugyldig HTML og gir hydreringsfeil.
+							*/}
+								<PopoverTrigger
+									render={
+										<button
+											aria-label="Vis adresse"
+											className="group block h-9 w-9 leading-none focus:outline-none"
+											type="button"
+										>
+											<span className="relative block h-9 w-9">
+												<MapPin className="h-9 w-9 fill-primary text-primary-foreground drop-shadow-md transition-transform group-hover:-translate-y-0.5 group-hover:scale-110" />
+												<span className="absolute inset-0 -z-10 animate-ping rounded-full bg-primary/30" />
+											</span>
+										</button>
+									}
+								/>
+								<PopoverContent align="center" className="w-72 p-0" side="top">
+									<div className="space-y-3 p-4">
+										<div>
+											<p className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
+												Adresse
+											</p>
+											<p className="mt-1 font-semibold text-foreground">
+												{BUSINESS.streetAddress}
+											</p>
+											<p className="text-muted-foreground text-sm">
+												{BUSINESS.postalCode} {BUSINESS.city}
+											</p>
+										</div>
+										<a
+											className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 font-medium text-primary-foreground text-sm transition-colors hover:bg-primary/90"
+											href={googleMapsUrl}
+											rel="noopener noreferrer"
+											target="_blank"
+										>
+											<Navigation className="h-4 w-4" />
+											Åpne i Google Maps
+										</a>
 									</div>
-								</button>
-							</PopoverTrigger>
-							<PopoverContent align="center" className="w-72 p-0" side="top">
-								<div className="space-y-3 p-4">
-									<div>
-										<p className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
-											Adresse
-										</p>
-										<p className="mt-1 font-semibold text-foreground">
-											{BUSINESS.streetAddress}
-										</p>
-										<p className="text-muted-foreground text-sm">
-											{BUSINESS.postalCode} {BUSINESS.city}
-										</p>
-									</div>
-									<a
-										className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 font-medium text-primary-foreground text-sm transition-colors hover:bg-primary/90"
-										href={googleMapsUrl}
-										rel="noopener noreferrer"
-										target="_blank"
-									>
-										<Navigation className="h-4 w-4" />
-										Åpne i Google Maps
-									</a>
-								</div>
-							</PopoverContent>
-						</Popover>
+								</PopoverContent>
+							</Popover>
+						</div>
 					</Overlay>
 				</PigeonMap>
 

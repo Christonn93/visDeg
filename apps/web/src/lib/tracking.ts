@@ -3,12 +3,8 @@ import { ENV } from "@/env.public";
 export type AnalyticsProvider = "none" | "cloudflare" | "plausible" | "umami";
 
 /**
- * Alle leverandørene under er cookieless: de setter ingen informasjonskapsler
- * og lagrer ingenting på brukerens enhet. Da gjelder ikke samtykkekravet i
- * ekomloven § 3-15, og vi slipper banner.
- *
- * Legger dere til Google Analytics, Meta-piksel eller lignende, må
- * `TRACKING_REQUIRES_CONSENT` settes til true og banneret slås på.
+ * Cookieless analyse (Cloudflare, Plausible, Umami) lagrer ingenting på
+ * brukerens enhet, og er derfor ikke samtykkepliktig etter ekomloven § 3-15.
  */
 export const ANALYTICS: {
 	provider: AnalyticsProvider;
@@ -23,8 +19,18 @@ export const ANALYTICS: {
 export const ANALYTICS_ENABLED =
 	ANALYTICS.provider !== "none" && ANALYTICS.token.length > 0;
 
-/** Cookieless analyse er ikke samtykkepliktig. */
-export const TRACKING_REQUIRES_CONSENT = false;
+/**
+ * Google Analytics 4 setter informasjonskapsler, og krever derfor samtykke.
+ * Er måle-ID-en tom, lastes ingenting og banneret vises ikke.
+ */
+export const GA_MEASUREMENT_ID = (ENV.VITE_GA_MEASUREMENT_ID ?? "").trim();
+export const GA_ENABLED = GA_MEASUREMENT_ID.length > 0;
+
+/**
+ * Cookieless analyse er ikke samtykkepliktig, men Google Analytics er det.
+ * Derfor avgjør GA-oppsettet om banneret skal vises.
+ */
+export const TRACKING_REQUIRES_CONSENT = GA_ENABLED;
 
 /** Brukes av banneret: vises bare når noe faktisk krever samtykke. */
 export const CONSENT_REQUIRED = TRACKING_REQUIRES_CONSENT;
@@ -58,4 +64,12 @@ export function analyticsScript(): {
 		default:
 			return null;
 	}
+}
+
+/** Nettadressen til GA-skriptet, eller null når GA ikke er satt opp. */
+export function googleAnalyticsScriptUrl(): string | null {
+	if (!GA_ENABLED) {
+		return null;
+	}
+	return `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
 }

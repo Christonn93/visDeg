@@ -12,10 +12,9 @@ import { Logo } from "./logo";
 
 const nav = [
 	{ to: "/tjenester", label: "Tjenester" },
-	{ to: "/metoden", label: "Metoden" },
 	{ to: "/aktuelt", label: "Aktuelt" },
 	{ to: "/events", label: "Aktiviteter" },
-	{ to: "/", label: "Lokaler", hash: "lokaler" },
+	{ to: "/lokalene", label: "Lokaler" },
 	{ to: "/om-oss", label: "Om oss" },
 ] as const;
 
@@ -46,7 +45,6 @@ export function Header() {
 						<Link
 							activeProps={desktopActiveProps}
 							className="text-muted-foreground text-sm transition-colors hover:text-foreground"
-							hash={"hash" in item ? item.hash : undefined}
 							key={item.label}
 							to={item.to}
 						>
@@ -100,7 +98,6 @@ export function Header() {
 											<Link
 												activeProps={mobileActiveProps}
 												className="group flex items-center justify-between rounded-xl px-4 py-3.5 text-foreground transition-colors hover:bg-muted active:bg-muted"
-												hash={"hash" in item ? item.hash : undefined}
 												onClick={close}
 												to={item.to}
 											>

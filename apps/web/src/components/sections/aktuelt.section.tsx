@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, Camera, Sparkles } from "lucide-react";
 import { useTRPC } from "@/utils/trpc";
+import { decorationFor } from "../card/card-decoration";
 import { PostCard } from "../card/post.card";
 import { SectionTitle } from "../section-title";
 
@@ -64,8 +65,12 @@ export function AktueltSection() {
 
 				{posts && posts.length > 0 ? (
 					<div className="grid gap-6 md:grid-cols-3">
-						{posts.map((post) => (
-							<PostCard key={post.id} post={post} />
+						{posts.map((post, index) => (
+							<PostCard
+								decoration={decorationFor(index)}
+								key={post.id}
+								post={post}
+							/>
 						))}
 					</div>
 				) : (

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Card, CardContent } from "@visDeg/ui/components/card";
 import { ArrowRight, GraduationCap, Handshake, Users } from "lucide-react";
+import { CardDecoration, decorationFor } from "../card/card-decoration";
 import { SectionTitle } from "../section-title";
 
 const entrances = [
@@ -20,7 +21,8 @@ const entrances = [
 		text: "Sparring og praktisk samarbeid. Starthjelpen, VIP-dag, VIP-makker, Makkerklubben og arbeidsdager – vi finner rytmen sammen.",
 		examples: ["Starthjelpen", "VIP-dag", "VIP-makker", "Makkerklubben"],
 		cta: "Se hvordan vi jobber sammen",
-		to: "/metoden",
+		to: "/om-oss",
+		hash: "metoden",
 	},
 	{
 		icon: Handshake,
@@ -45,11 +47,12 @@ export function EntrancesSection() {
 				}
 			/>
 			<div className="grid gap-6 md:grid-cols-3">
-				{entrances.map((entrance) => (
+				{entrances.map((entrance, index) => (
 					<Card
-						className="group flex flex-col border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow-plum"
+						className="group relative isolate flex flex-col overflow-hidden border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow-plum"
 						key={entrance.title}
 					>
+						<CardDecoration kind={decorationFor(index)} />
 						<CardContent className="flex h-full flex-col p-8">
 							<div className="flex items-start justify-between gap-4">
 								<div className="grid h-12 w-12 place-items-center rounded-xl bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
@@ -80,6 +83,7 @@ export function EntrancesSection() {
 
 							<Link
 								className="mt-6 inline-flex items-center gap-2 font-semibold text-primary text-sm hover:text-primary/80"
+								hash={"hash" in entrance ? entrance.hash : undefined}
 								to={entrance.to}
 							>
 								{entrance.cta}

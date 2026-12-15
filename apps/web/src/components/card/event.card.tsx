@@ -7,6 +7,8 @@ import { ArrowRight, MapPin, Video } from "lucide-react";
 
 import { formatLongDate, formatTimeRange } from "@/utils/event-date";
 import { AddToCalendar } from "../calendar/add-to-calendar";
+import { CardDecoration } from "./card-decoration";
+import type { CardDecorationKind } from "./card-decoration.types";
 
 function locationText(event: PublicEvent): string | null {
 	const parts = [event.locationName, event.locationAddress].filter(
@@ -15,12 +17,19 @@ function locationText(event: PublicEvent): string | null {
 	return parts.length > 0 ? parts.join(", ") : null;
 }
 
-export function EventCard({ event }: { event: PublicEvent }) {
+export function EventCard({
+	event,
+	decoration,
+}: {
+	event: PublicEvent;
+	decoration?: CardDecorationKind;
+}) {
 	const location = locationText(event);
 	const isDigital = event.format !== "fysisk";
 
 	return (
-		<article className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow-plum">
+		<article className="group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow-plum">
+			{decoration ? <CardDecoration kind={decoration} /> : null}
 			<div className="flex flex-wrap items-center gap-2">
 				<Badge variant="secondary">{categoryLabel(event.category)}</Badge>
 				<Badge variant="outline">{formatLabel(event.format)}</Badge>

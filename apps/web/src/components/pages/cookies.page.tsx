@@ -42,7 +42,8 @@ export function CookiesPage() {
 				<p className="mt-3 max-w-2xl text-muted-foreground">
 					Vi bruker ingen annonseringspiksler, og vi har ingen innebygde
 					YouTube-, kart- eller sosiale medier-vinduer som laster av seg selv.
-					Statistikk er cookieless og lagrer ingenting på enheten din.
+					Google Analytics er slått på, men lastes først når du har samtykket
+					til statistikk – og da kan du trekke samtykket like enkelt igjen.
 				</p>
 
 				<div className="mt-6">

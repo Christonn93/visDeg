@@ -9,9 +9,10 @@ export const BREADCRUMBS = {
 		{ name: "Hjem", path: "/" },
 		{ name: "Tjenester og priser", path: "/tjenester" },
 	],
-	metoden: [
+	metode: [
 		{ name: "Hjem", path: "/" },
-		{ name: "Metoden", path: "/metoden" },
+		{ name: "Om oss", path: "/om-oss" },
+		{ name: "Metoden", path: "/om-oss" },
 	],
 	aktuelt: [
 		{ name: "Hjem", path: "/" },
@@ -24,6 +25,10 @@ export const BREADCRUMBS = {
 	omOss: [
 		{ name: "Hjem", path: "/" },
 		{ name: "Om oss", path: "/om-oss" },
+	],
+	lokalene: [
+		{ name: "Hjem", path: "/" },
+		{ name: "Lokalene", path: "/lokalene" },
 	],
 	kontakt: [
 		{ name: "Hjem", path: "/" },

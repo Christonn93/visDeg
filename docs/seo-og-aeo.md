@@ -59,7 +59,8 @@ Alle gamle WordPress-URL-er fra `wp-sitemap-posts-page-1.xml` er mappet i
 /aktiviteter/                     → /events
 /tjenester-og-priser-november-2026/ → /tjenester
 /ny-om-oss-2026/                  → /om-oss
-/visdeg-metoden/                  → /metoden
+/visdeg-metoden/                  → /om-oss#metoden
+/metoden                         → /om-oss#metoden
 /contact-2/, /melding/, /melding-2/ → /kontakt
 /foto/, /grunderfoto/, /prisliste-foto/ → /tjenester#priser
 ```
@@ -85,7 +86,7 @@ bruker `www.visdeg.no`, og alle gamle lenker peker dit.
 
 1. Legg til eiendommen `visdeg.no` som **domene-eiendom** (krever DNS-verifisering).
 2. Send inn `https://visdeg.no/sitemap`.
-3. Be om indeksering av `/`, `/tjenester`, `/metoden`, `/om-oss`, `/kontakt`.
+3. Be om indeksering av `/`, `/tjenester`, `/om-oss`, `/aktuelt`, `/events`, `/kontakt`.
 4. Sjekk «Sider» etter noen dager: 404-er inn i redirect-tabellen, og
    «Oppdaget – ikke indeksert» tyder på tynn tekst.
 

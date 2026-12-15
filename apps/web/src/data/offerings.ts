@@ -167,3 +167,61 @@ export const ACTIVITY_PRICES: readonly ActivityPrice[] = [
 		cta: { label: "Se kurs", to: "/kontakt" },
 	},
 ];
+
+export interface WorkspacePlan {
+	detail: string;
+	id: string;
+	name: string;
+	price: string;
+}
+
+/**
+ * Kontorplassene i Hinderveien 5B (Pindsle). Prisene er hentet fra den
+ * eksisterende visdeg.no-siden, og bor her sammen med de andre prisene.
+ */
+export const WORKSPACE_FIXED: WorkspacePlan = {
+	id: "fast-plass",
+	name: "Fast plass",
+	detail: "Din egen faste arbeidsplass, tilgjengelig når du selv vil.",
+	price: "1 500 kr/mnd",
+};
+
+export const WORKSPACE_FLEXIBLE: readonly WorkspacePlan[] = [
+	{
+		id: "fleks-1",
+		name: "Fleks 1",
+		detail: "Inntil 1 dag i uka",
+		price: "400 kr/mnd",
+	},
+	{
+		id: "fleks-2",
+		name: "Fleks 2",
+		detail: "Inntil 2 dager i uka",
+		price: "750 kr/mnd",
+	},
+	{
+		id: "fleks-3",
+		name: "Fleks 3",
+		detail: "Inntil 3 dager i uka",
+		price: "1 050 kr/mnd",
+	},
+	{
+		id: "fleks-4",
+		name: "Fleks 4",
+		detail: "Inntil 4 dager i uka",
+		price: "1 300 kr/mnd",
+	},
+];
+
+export const WORKSPACE_DROP_IN: WorkspacePlan = {
+	id: "drop-in",
+	name: "Drop-in",
+	detail: "En enkelt arbeidsdag, når du bare trenger et sted å sitte.",
+	price: "200 kr/dag",
+};
+
+export const WORKSPACE_NOTE =
+	"Prisene er introduksjonspriser. Ta kontakt for informasjon om tilgjengelige plasser og leiebetingelser.";
+
+export const WORKSPACE_DISCOUNT =
+	"Alle med fast eller fleksibel kontorplass får 20 % rabatt på utvalgte større arrangementer hos VisDEG.";

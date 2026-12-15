@@ -15,6 +15,7 @@ import {
 } from "@/utils/event-date";
 import { EventFilters } from "../calendar/event-filters";
 import { MonthView } from "../calendar/month-view";
+import { decorationFor } from "../card/card-decoration";
 import { EventCard } from "../card/event.card";
 
 export type EventsView = "liste" | "maned";
@@ -156,8 +157,12 @@ export function EventsBrowser({
 								{monthLabel(key)}
 							</h2>
 							<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-								{monthItems.map((event) => (
-									<EventCard event={event} key={event.id} />
+								{monthItems.map((event, index) => (
+									<EventCard
+										decoration={decorationFor(index)}
+										event={event}
+										key={event.id}
+									/>
 								))}
 							</div>
 						</div>
@@ -198,8 +203,12 @@ export function EventsBrowser({
 						)}
 
 						<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-							{(search.dag ? dayEvents : monthEvents).map((event) => (
-								<EventCard event={event} key={event.id} />
+							{(search.dag ? dayEvents : monthEvents).map((event, index) => (
+								<EventCard
+									decoration={decorationFor(index)}
+									event={event}
+									key={event.id}
+								/>
 							))}
 						</div>
 					</div>

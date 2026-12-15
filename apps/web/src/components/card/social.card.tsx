@@ -4,6 +4,7 @@ import { ExternalLink } from "lucide-react";
 import { siFacebook, siInstagram } from "simple-icons";
 
 import { formatLongDate } from "@/utils/event-date";
+import { CardDecoration } from "./card-decoration";
 
 const icons = {
 	instagram: siInstagram.path,
@@ -18,11 +19,12 @@ const icons = {
 export function SocialCard({ item }: { item: PublicSocialPost }) {
 	return (
 		<a
-			className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow-turquoise"
+			className="group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow-turquoise"
 			href={item.url}
 			rel="noopener noreferrer"
 			target="_blank"
 		>
+			<CardDecoration kind="sprig" />
 			{item.imageUrl ? (
 				<div className="aspect-square overflow-hidden bg-muted">
 					<img

@@ -3,13 +3,13 @@ import { Badge } from "@visDeg/ui/components/badge";
 import { buttonClass } from "@visDeg/ui/components/button";
 import { ArrowRight } from "lucide-react";
 import founders from "@/assets/founders.jpg";
-import { Leaf } from "../brand/leaf";
+import { Sprig } from "../brand/sprig";
 import { Wave } from "../brand/wave";
 
 export function HeroSection() {
 	return (
 		<section className="relative overflow-hidden bg-mesh">
-			<Wave className="absolute inset-x-0 bottom-0 h-20 w-full animate-wave opacity-40" />
+			<Wave className="absolute inset-x-0 bottom-0 w-full" />
 			<div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-5 pt-20 pb-28 md:grid-cols-2 md:pt-28 md:pb-36">
 				<div className="animate-rise">
 					<Badge
@@ -50,8 +50,8 @@ export function HeroSection() {
 				</div>
 				<div className="relative animate-rise-delay">
 					<div className="absolute -inset-4 rounded-3xl bg-gradient-brand opacity-25 blur-2xl" />
-					<Leaf className="absolute -top-7 -left-6 z-10 h-14 w-14 -rotate-12 animate-leaf text-secondary" />
-					<Leaf className="absolute -right-4 -bottom-5 z-10 h-9 w-9 rotate-[135deg] animate-leaf text-accent [animation-delay:1.2s]" />
+					<Sprig className="absolute -top-10 -left-2 z-10 h-32 w-auto -rotate-12 animate-leaf" />
+					<Sprig className="absolute -right-1 -bottom-6 z-10 h-24 w-auto rotate-[24deg] animate-leaf [animation-delay:1.2s]" />
 					<img
 						alt="Anja og Marit, grunnleggerne av VisDEG"
 						className="relative rounded-3xl border border-border object-cover"
